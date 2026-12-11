@@ -61,7 +61,7 @@ body{font-family:'Microsoft YaHei','PingFang SC',system-ui,sans-serif;background
 <div class="page-header">
   <div class="label">📖 点击单词即可朗读</div>
   <h1>郑宥勋硬件单词 单词朗读</h1>
-  <div class="sub">1个分类 · 共9个单词 · 点击朗读 · 慢速练习</div>
+  <div class="sub">1个分类 · 共8个单词 · 点击朗读 · 慢速练习</div>
 </div>
 <div class="search-wrap">
   <span class="search-icon">🔍</span>
@@ -90,7 +90,7 @@ body{font-family:'Microsoft YaHei','PingFang SC',system-ui,sans-serif;background
 </div>
 <script>
 const catMeta={"c0": {"label": "郑宥勋硬件单词", "color": "#2B6CB0", "bg": "#ebf4ff"}};
-const words={"c0": [{"word": "power", "ph": "/ˈpaʊ.ər/", "mn": "力量；电力", "ic": "🔋", "full": ""}, {"word": "show", "ph": "/ʃoʊ/", "mn": "展示；表演", "ic": "🎭", "full": ""}, {"word": "key", "ph": "/kiː/", "mn": "钥匙；关键", "ic": "🔑", "full": ""}, {"word": "up", "ph": "/ʌp/", "mn": "向上", "ic": "⬆️", "full": ""}, {"word": "down", "ph": "/daʊn/", "mn": "向下", "ic": "⬇️", "full": ""}, {"word": "light", "ph": "/laɪt/", "mn": "光；灯；轻的", "ic": "💡", "full": ""}, {"word": "fast", "ph": "/fæst/", "mn": "快的", "ic": "⚡", "full": ""}, {"word": "slow", "ph": "/sloʊ/", "mn": "慢的", "ic": "🐢", "full": ""}, {"word": "TG", "ph": "/ˌtiː ˈdʒiː/", "mn": "电报", "ic": "📩", "full": "telegram"}]};
+const words={"c0": [{"word": "power", "ph": "/ˈpaʊ.ər/", "mn": "力量；电力；权力", "ic": "⚡", "full": ""}, {"word": "show", "ph": "/ʃoʊ/", "mn": "展示；表演", "ic": "🎭", "full": ""}, {"word": "key", "ph": "/kiː/", "mn": "钥匙；关键；键", "ic": "🔑", "full": ""}, {"word": "up", "ph": "/ʌp/", "mn": "向上；起来", "ic": "⬆️", "full": ""}, {"word": "down", "ph": "/daʊn/", "mn": "向下；下来", "ic": "⬇️", "full": ""}, {"word": "light", "ph": "/laɪt/", "mn": "光；灯；轻的", "ic": "💡", "full": ""}, {"word": "fast", "ph": "/fæst/", "mn": "快的；迅速地", "ic": "🏃", "full": ""}, {"word": "slow", "ph": "/sloʊ/", "mn": "慢的；缓慢地", "ic": "🐢", "full": ""}]};
 const anims=['animation:bounce 0.8s infinite','animation:spin 1s linear infinite','animation:pulse 0.7s infinite','animation:float 1.2s infinite','animation:shake 0.5s infinite','animation:wave 0.8s infinite','animation:swing 1s infinite'];
 let currentCat=Object.keys(catMeta)[0],currentWord=null,animTimer=null;
 function playWord(rate){if(!currentWord)return;const speakText=currentWord.full||currentWord.word;const au=new Audio('https://dict.youdao.com/dictvoice?audio='+encodeURIComponent(speakText)+'&type=1');au.playbackRate=rate;au.play().catch(()=>{if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(speakText);u.lang='en-US';u.rate=rate;speechSynthesis.speak(u);}});}
